@@ -1,0 +1,12 @@
+<div class="container mt-5">
+  <h2>Ajouter/Modifier une Faculté</h2>
+
+  <form (ngSubmit)="saveFaculte()">
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom</label>
+      <input type="text" class="form-control" id="nom" [(ngModel)]="faculte().nom" name="nom" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <button type="button" class="btn btn-secondary" (click)="router.navigate(['/facultes'])">Annuler</button>
+  </form>
+</div>

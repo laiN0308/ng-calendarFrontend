@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h2>Liste des Facultés</h2>
+  <button class="btn btn-primary mb-3" (click)="router.navigate(['/manage-faculte'])">Ajouter une faculté</button>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (f of facultes(); track f.id_faculte) {  
+        <tr>
+          <td>{{ f.id_faculte }}</td>
+          <td>{{ f.nom }}</td>
+          <td>
+            <button class="btn btn-primary me-2" (click)="editFaculte(f.id_faculte)">Modifier</button>
+            <button class="btn btn-danger" (click)="deleteFaculte(f.id_faculte)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">Aucune faculté disponible.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

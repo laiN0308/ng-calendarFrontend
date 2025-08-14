@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <h2>Programmer des Séances</h2>
+  @for (seance of seances(); track $index; let i = $index) {
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4">
+            <label>Cours</label>
+            <select [(ngModel)]="seance.cours" class="form-control" required>
+              <option value="">Sélectionner un cours</option>
+              @for (c of cours(); track c.id_cours) {
+                <option [value]="c.id_cours">{{ c.nom }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label>Professeur</label>
+            <select [(ngModel)]="seance.professeur" class="form-control" required>
+              <option value="">Sélectionner un professeur</option>
+              @for (p of professeurs(); track p.id_prof) {
+                <option [value]="p.id_prof">{{ p.nom }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label>Salle</label>
+            <select [(ngModel)]="seance.salle" class="form-control" required>
+              <option value="">Sélectionner une salle</option>
+              @for (s of salles(); track s.id_salle) {
+                <option [value]="s.id_salle">{{ s.nom }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <label>Date</label>
+            <input type="date" class="form-control" [(ngModel)]="seance.date" required>
+          </div>
+          <div class="col-md-6">
+            <label>Heure</label>
+            <input type="time" class="form-control" [(ngModel)]="seance.heure" required>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <p>Aucune séance ajoutée.</p>
+  }
+  <button class="btn btn-secondary" (click)="addSeance()">Ajouter une séance</button>
+  <button class="btn btn-primary ms-2" (click)="programmer()">Programmer</button>
+</div>

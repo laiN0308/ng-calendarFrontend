@@ -1,0 +1,20 @@
+<div class="container mt-5">
+  <h2>Ajouter/Modifier une Salle</h2>
+
+  <form (ngSubmit)="saveSalle()">
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom</label>
+      <input type="text" class="form-control" id="nom" [(ngModel)]="salle().nom" name="nom" required>
+    </div>
+    <div class="mb-3">
+      <label for="capacite" class="form-label">Capacité</label>
+      <input type="number" class="form-control" id="capacite" [(ngModel)]="salle().capacite" name="capacite" required>
+    </div>
+    <div class="mb-3">
+      <label for="disponibilite" class="form-label">Disponibilité</label>
+      <textarea class="form-control" id="disponibilite" [(ngModel)]="salle().disponibilite" name="disponibilite"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <button type="button" class="btn btn-secondary" (click)="router.navigate(['/salles'])">Annuler</button>
+  </form>
+</div>

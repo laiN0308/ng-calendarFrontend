@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2>Calendrier des Séances</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Date</th>
+        <th>Heure</th>
+        <th>Cours</th>
+        <th>Professeur</th>
+        <th>Salle</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (seance of seances(); track seance.id_planning) {
+        <tr>
+          <td>{{ seance.id_planning }}</td>
+          <td>{{ seance.date }}</td>
+          <td>{{ seance.heure }}</td>
+          <td>{{ seance.cours_nom }}</td>
+          <td>{{ seance.professeur_nom }}</td>
+          <td>{{ seance.salle_nom }}</td>
+          <td>
+            <button class="btn btn-danger" (click)="deleteSeance(seance.id_planning)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7">Aucune séance programmée.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

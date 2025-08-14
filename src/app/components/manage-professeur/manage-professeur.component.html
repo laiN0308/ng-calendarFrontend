@@ -1,0 +1,16 @@
+<div class="container mt-5">
+  <h2>Ajouter/Modifier un Professeur</h2>
+
+  <form (ngSubmit)="saveProfesseur()">
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom</label>
+      <input type="text" class="form-control" id="nom" [(ngModel)]="professeur().nom" name="nom" required>
+    </div>
+    <div class="mb-3">
+      <label for="disponibilites" class="form-label">Disponibilités</label>
+      <textarea class="form-control" id="disponibilites" [(ngModel)]="professeur().disponibilites" name="disponibilites"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <button type="button" class="btn btn-secondary" (click)="router.navigate(['/professeurs'])">Annuler</button>
+  </form>
+</div>

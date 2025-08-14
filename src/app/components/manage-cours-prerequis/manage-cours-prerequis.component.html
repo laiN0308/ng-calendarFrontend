@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <h2>Ajouter/Modifier un Prérequis</h2>
+
+  <form (ngSubmit)="saveCoursPrrequis()">
+    <div class="mb-3">
+      <label for="cours_principal" class="form-label">Cours Principal</label>
+      <select class="form-control" id="cours_principal" [(ngModel)]="coursPrrequis().cours_principal" name="cours_principal" required>
+        <option [value]="null" disabled>Sélectionner un cours</option>
+        @for (c of cours(); track c.id_cours) {
+          <option [value]="c.id_cours">{{ c.nom }}</option>
+        }
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="cours_prrequis" class="form-label">Prérequis</label>
+      <select class="form-control" id="cours_prrequis" [(ngModel)]="coursPrrequis().cours_prrequis" name="cours_prrequis" required>
+        <option [value]="null" disabled>Sélectionner un cours</option>
+        @for (c of cours(); track c.id_cours) {
+          <option [value]="c.id_cours">{{ c.nom }}</option>
+        }
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <button type="button" class="btn btn-secondary" (click)="router.navigate(['/cours-prrequis'])">Annuler</button>
+  </form>
+</div>

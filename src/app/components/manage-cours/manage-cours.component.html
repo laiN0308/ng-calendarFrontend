@@ -1,0 +1,21 @@
+<div class="container mt-5">
+  <h2>Ajouter/Modifier un Cours</h2>
+
+  <form (ngSubmit)="saveCours()">
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom du cours</label>
+      <input type="text" class="form-control" id="nom" [(ngModel)]="cours().nom" name="nom" required>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" [(ngModel)]="cours().description" name="description" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="duree" class="form-label">Durée (minutes)</label>
+      <input type="number" class="form-control" id="duree" [(ngModel)]="cours().duree" name="duree" required>
+    </div>
+    <!-- Ajoutez des champs pour prerequis, professeurs_enseignants, facultes_proposant si besoin (ex. multi-select) -->
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <button type="button" class="btn btn-secondary" (click)="router.navigate(['/cours'])">Annuler</button>
+  </form>
+</div>

@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <h2>Liste des Professeurs</h2>
+  <button class="btn btn-primary mb-3" (click)="router.navigate(['/manage-professeur'])">Ajouter un professeur</button>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Disponibilités</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of professeurs(); track p.id_prof) {  
+        <tr>
+          <td>{{ p.id_prof }}</td>
+          <td>{{ p.nom }}</td>
+          <td>{{ p.disponibilites }}</td>
+          <td>
+            <button class="btn btn-primary me-2" (click)="editProfesseur(p.id_prof)">Modifier</button>
+            <button class="btn btn-danger" (click)="deleteProfesseur(p.id_prof)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">Aucun professeur disponible.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

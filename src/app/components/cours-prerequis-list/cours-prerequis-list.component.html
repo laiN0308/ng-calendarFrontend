@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <h2>Liste des Prérequis</h2>
+  <button class="btn btn-primary mb-3" (click)="router.navigate(['/manage-cours-prerequis'])">Ajouter un prérequis</button>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cours Principal</th>
+        <th>Prérequis</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of coursPrerequis(); track p.id) {  
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.cours_principal_nom }}</td>
+          <td>{{ p.cours_prerequis_nom }}</td>
+          <td>
+            <button class="btn btn-primary me-2" (click)="editCoursPrerequis(p.id)">Modifier</button>
+            <button class="btn btn-danger" (click)="deleteCoursPrerequis(p.id)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">Aucun prérequis disponible.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
