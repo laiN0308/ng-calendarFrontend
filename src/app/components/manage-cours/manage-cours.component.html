@@ -1,21 +1,122 @@
 <div class="container mt-5">
-  <h2>Ajouter/Modifier un Cours</h2>
+  <h2>{{ isEditMode() ? 'Modifier un Cours' : 'Ajouter un Cours' }}</h2>
 
-  <form (ngSubmit)="saveCours()">
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form [formGroup]="coursForm" (ngSubmit)="saveCours()">
+    @if (isEditMode()) {
+      <div class="mb-3">
+        <label class="form-label">ID du cours</label>
+        <input
+          type="text"
+          class="form-control"
+          [value]="coursId()"
+          readonly
+        />
+        <small class="text-muted">L'ID est généré automatiquement et ne peut pas être modifié.</small>
+      </div>
+    }
+
     <div class="mb-3">
       <label for="nom" class="form-label">Nom du cours</label>
-      <input type="text" class="form-control" id="nom" [(ngModel)]="cours().nom" name="nom" required>
+      <input
+        type="text"
+        class="form-control"
+        id="nom"
+        formControlName="nom"
+        [class.is-invalid]="coursForm.get('nom')?.invalid && coursForm.get('nom')?.touched"
+      />
+      @if (coursForm.get('nom')?.invalid && coursForm.get('nom')?.touched) {
+        <div class="invalid-feedback">
+          Le nom du cours est requis.
+        </div>
+      }
     </div>
+
     <div class="mb-3">
       <label for="description" class="form-label">Description</label>
-      <textarea class="form-control" id="description" [(ngModel)]="cours().description" name="description" required></textarea>
+      <textarea
+        class="form-control"
+        id="description"
+        formControlName="description"
+        [class.is-invalid]="coursForm.get('description')?.invalid && coursForm.get('description')?.touched"
+      ></textarea>
+      @if (coursForm.get('description')?.invalid && coursForm.get('description')?.touched) {
+        <div class="invalid-feedback">
+          La description est requise.
+        </div>
+      }
     </div>
+
     <div class="mb-3">
       <label for="duree" class="form-label">Durée (minutes)</label>
-      <input type="number" class="form-control" id="duree" [(ngModel)]="cours().duree" name="duree" required>
+      <input
+        type="number"
+        class="form-control"
+        id="duree"
+        formControlName="duree"
+        [class.is-invalid]="coursForm.get('duree')?.invalid && coursForm.get('duree')?.touched"
+      />
+      @if (coursForm.get('duree')?.invalid && coursForm.get('duree')?.touched) {
+        <div class="invalid-feedback">
+          La durée est requise et doit être un nombre positif.
+        </div>
+      }
     </div>
-    <!-- Ajoutez des champs pour prerequis, professeurs_enseignants, facultes_proposant si besoin (ex. multi-select) -->
-    <button type="submit" class="btn btn-primary">Enregistrer</button>
+
+    <div class="mb-3">
+      <label for="prerequis_ids" class="form-label">Prérequis</label>
+      <select
+        multiple
+        class="form-control"
+        id="prerequis_ids"
+        formControlName="prerequis_ids"
+      >
+        @for (c of coursList(); track c.id_cours) {
+          <option [value]="c.id_cours">{{ c.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="facultes_proposant" class="form-label">Facultés proposant le cours</label>
+      <select
+        multiple
+        class="form-control"
+        id="facultes_proposant"
+        formControlName="facultes_proposant"
+        [class.is-invalid]="coursForm.get('facultes_proposant')?.invalid && coursForm.get('facultes_proposant')?.touched"
+      >
+        @for (faculte of facultes(); track faculte.id_faculte) {
+          <option [value]="faculte.id_faculte">{{ faculte.nom }}</option>
+        }
+      </select>
+      @if (coursForm.get('facultes_proposant')?.invalid && coursForm.get('facultes_proposant')?.touched) {
+        <div class="invalid-feedback">
+          Au moins une faculté doit être sélectionnée.
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="professeurs_enseignants" class="form-label">Professeurs enseignants</label>
+      <select
+        multiple
+        class="form-control"
+        id="professeurs_enseignants"
+        formControlName="professeurs_enseignants"
+      >
+        @for (prof of professeurs(); track prof.id_prof) {
+          <option [value]="prof.id_prof">{{ prof.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!isFormValid()">Enregistrer</button>
     <button type="button" class="btn btn-secondary" (click)="router.navigate(['/cours'])">Annuler</button>
   </form>
 </div>

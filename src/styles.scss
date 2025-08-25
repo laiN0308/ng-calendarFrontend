@@ -1,124 +1,125 @@
-// Import Bootstrap CSS is handled in angular.json, so no need to import SCSS here unless customizing
- @import "bootstrap/scss/bootstrap"; // Uncomment and adjust path if customizing
+// // Import Bootstrap CSS is handled in angular.json, so no need to import SCSS here unless customizing
+//  @import "bootstrap/scss/bootstrap"; // Uncomment and adjust path if customizing
+//  @import 'variables'; // Import custom variables
 
-// Custom variables inspired by a modern palette
-$primary-color: #2c3e50; // Bleu foncé
-$secondary-color: #ecf0f1; // Gris clair
-$accent-color: #e74c3c; // Rouge/orange
-$background-color: #ffffff; // Fond blanc
-$text-color: #2c3e50; // Texte assorti
-$border-color: #dfe6e9; // Bordure douce
+// // Custom variables inspired by a modern palette
+// $primary-color: #2c3e50; // Bleu foncé
+// $secondary-color: #ecf0f1; // Gris clair
+// $accent-color: #e74c3c; // Rouge/orange
+// $background-color: #ffffff; // Fond blanc
+// $text-color: #2c3e50; // Texte assorti
+// $border-color: #dfe6e9; // Bordure douce
 
-// Global styles for the body
-body {
-  background-color: $background-color;
-  color: $text-color;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-}
+// // Global styles for the body
+// body {
+//   background-color: $background-color;
+//   color: $text-color;
+//   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+//   margin: 0;
+//   padding: 0;
+// }
 
-// Conteneur principal
-.container {
-  max-width: 1200px;
-  margin-top: 30px;
-  margin-bottom: 30px;
-  padding: 20px;
-  border: 1px solid $border-color;
-  border-radius: 8px;
-  background-color: $secondary-color;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
+// // Conteneur principal
+// .container {
+//   max-width: 1200px;
+//   margin-top: 30px;
+//   margin-bottom: 30px;
+//   padding: 20px;
+//   border: 1px solid $border-color;
+//   border-radius: 8px;
+//   background-color: $secondary-color;
+//   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+// }
 
-// Titres
-h1, h2, h3 {
-  color: $primary-color;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
+// // Titres
+// h1, h2, h3 {
+//   color: $primary-color;
+//   font-weight: 600;
+//   margin-bottom: 1rem;
+// }
+// h1 { font-size: 2.5rem; }
+// h2 { font-size: 2rem; }
+// h3 { font-size: 1.5rem; }
 
-// Tableaux
-.table {
-  background-color: $background-color;
-  th {
-    background-color: lighten($primary-color, 10%);
-    color: $text-color;
-    font-weight: 700;
-  }
-  td {
-    vertical-align: middle;
-  }
-  tr:hover {
-    background-color: lighten($accent-color, 40%);
-    transition: background-color 0.3s ease;
-  }
-}
+// // Tableaux
+// .table {
+//   background-color: $background-color;
+//   th {
+//     background-color: color.adjust($primary-color, $lightness: 10%); /* Remplace lighten */
+//     color: $text-color;
+//     font-weight: 700;
+//   }
+//   td {
+//     vertical-align: middle;
+//   }
+//   tr:hover {
+//     background-color: color.adjust($primary-color, $ligthness: 10%); /* Remplace lighten */
+//     transition: background-color 0.3s ease;
+//   }
+// }
 
-// Boutons
-.btn {
-  &.btn-primary {
-    background-color: $primary-color;
-    border-color: $primary-color;
-    &:hover {
-      background-color: darken($primary-color, 10%);
-      border-color: darken($primary-color, 10%);
-    }
-  }
-  &.btn-accent {
-    background-color: $accent-color;
-    border-color: $accent-color;
-    &:hover {
-      background-color: darken($accent-color, 10%);
-      border-color: darken($accent-color, 10%);
-    }
-  }
-  padding: 0.5rem 1.5rem;
-  border-radius: 5px;
-  font-weight: 500;
-}
+// // Boutons
+// .btn {
+//   &.btn-primary {
+//     background-color: $primary-color;
+//     border-color: $primary-color;
+//     &:hover {
+//       background-color: color.adjust($primary-color, $lightness: -10%);
+//       border-color: color.adjust($primary-color, $lightness: -10%);
+//     }
+//   }
+//   &.btn-accent {
+//     background-color: $accent-color;
+//     border-color: $accent-color;
+//     &:hover {
+//       background-color: color.adjust($accent-color, $lightness: -10%); /* Remplace darken */
+//       border-color: color.adjust($accent-color, $lightness: -10%); /* Remplace darken */
+//     }
+//   }
+//   padding: 0.5rem 1.5rem;
+//   border-radius: 5px;
+//   font-weight: 500;
+// }
 
-// Inputs
-.form-control {
-  border-color: $border-color;
-  &:focus {
-    border-color: $primary-color;
-    box-shadow: 0 0 6px rgba($primary-color, 0.3);
-  }
-}
+// // Inputs
+// .form-control {
+//   border-color: $border-color;
+//   &:focus {
+//     border-color: $primary-color;
+//     box-shadow: 0 0 6px rgba($primary-color, 0.3);
+//   }
+// }
 
-// Dashboard styles
-.dashboard {
-  .card {
-    background-color: $background-color;
-    border: 1px solid $border-color;
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    transition: transform 0.2s;
-    &:hover {
-      transform: translateY(-5px);
-    }
-  }
-  .card-title {
-    color: $accent-color;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-}
+// // Dashboard styles
+// .dashboard {
+//   .card {
+//     background-color: $background-color;
+//     border: 1px solid $border-color;
+//     border-radius: 8px;
+//     padding: 1.5rem;
+//     margin-bottom: 1.5rem;
+//     transition: transform 0.2s;
+//     &:hover {
+//       transform: translateY(-5px);
+//     }
+//   }
+//   .card-title {
+//     color: $accent-color;
+//     font-size: 1.25rem;
+//     font-weight: 600;
+//   }
+// }
 
-// Responsive
-@media (max-width: 768px) {
-  .container {
-    max-width: 100%;
-    padding: 15px;
-  }
-  .btn {
-    padding: 0.4rem 1rem;
-    font-size: 0.9rem;
-  }
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.5rem; }
-}
+// // Responsive
+// @media (max-width: 768px) {
+//   .container {
+//     max-width: 100%;
+//     padding: 15px;
+//   }
+//   .btn {
+//     padding: 0.4rem 1rem;
+//     font-size: 0.9rem;
+//   }
+//   h1 { font-size: 2rem; }
+//   h2 { font-size: 1.5rem; }
+// }
