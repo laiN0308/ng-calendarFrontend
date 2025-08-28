@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Calendrier Académique</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+ 
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-calendar-event me-2"></i>
+                Calendrier Académique
+            </a>
+            <button class="btn btn-theme-toggle" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span>
+                <span id="theme-text">Dark</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px; margin-bottom: 50px;">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="privacy-container">
+                    <div class="privacy-header">
+                        <h1><i class="bi bi-shield-lock me-2"></i>Politique de Confidentialité</h1>
+                        <p class="lead">Votre vie privée est importante pour nous. Cette politique explique comment nous collectons, utilisons et protégeons vos informations.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4><i class="bi bi-heart me-2"></i>Notre Engagement</h4>
+                        <p class="mb-0">Nous nous engageons à protéger votre vie privée et à être transparents sur la façon dont nous utilisons vos données. Nous ne vendons jamais vos informations personnelles à des tiers.</p>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-info-circle me-2"></i>Informations que nous collectons</h3>
+                        <p>Nous collectons les types d'informations suivants pour vous fournir nos services :</p>
+                        
+                        <div class="data-types-grid">
+                            <div class="data-type-card">
+                                <i class="bi bi-person-circle"></i>
+                                <h5>Informations de Compte</h5>
+                                <p>Nom, email, mot de passe crypté</p>
+                            </div>
+                            <div class="data-type-card">
+                                <i class="bi bi-calendar-data"></i>
+                                <h5>Données Académiques</h5>
+                                <p>Cours, examens, événements que vous créez</p>
+                            </div>
+                            <div class="data-type-card">
+                                <i class="bi bi-gear"></i>
+                                <h5>Préférences</h5>
+                                <p>Thème, notifications, paramètres d'affichage</p>
+                            </div>
+                            <div class="data-type-card">
+                                <i class="bi bi-graph-up"></i>
+                                <h5>Données d'Usage</h5>
+                                <p>Comment vous utilisez l'application (anonymisées)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-shield-check me-2"></i>Comment nous utilisons vos informations</h3>
+                        <p>Vos données sont utilisées pour :</p>
+                        <ul>
+                            <li><strong>Fournir le service :</strong> Afficher votre calendrier et vos événements</li>
+                            <li><strong>Améliorer l'expérience :</strong> Personnaliser l'interface selon vos préférences</li>
+                            <li><strong>Communications :</strong> Vous envoyer des notifications importantes</li>
+                            <li><strong>Sécurité :</strong> Protéger votre compte contre les accès non autorisés</li>
+                            <li><strong>Support technique :</strong> Résoudre les problèmes que vous rencontrez</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-share me-2"></i>Partage des informations</h3>
+                        <p>Nous ne partageons vos informations personnelles qu'dans les cas suivants :</p>
+                        <ul>
+                            <li><strong>Avec votre consentement :</strong> Lorsque vous nous autorisez explicitement</li>
+                            <li><strong>Prestataires de services :</strong> Partenaires qui nous aident à fournir le service</li>
+                            <li><strong>Obligations légales :</strong> Si requis par la loi ou pour protéger nos droits</li>
+                            <li><strong>Agrégées et anonymisées :</strong> Données statistiques sans identification possible</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-lock me-2"></i>Sécurité des données</h3>
+                        <p>Nous mettons en place des mesures de sécurité robustes :</p>
+                        <ul>
+                            <li>Chiffrement des données en transit et au repos</li>
+                            <li>Authentification sécurisée et gestion des sessions</li>
+                            <li>Surveillance continue des systèmes</li>
+                            <li>Accès limité aux données selon le principe du moindre privilège</li>
+                            <li>Audits de sécurité réguliers</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-person-check me-2"></i>Vos droits</h3>
+                        <p>Vous avez les droits suivants concernant vos données :</p>
+                        <ul>
+                            <li><strong>Accès :</strong> Consulter les données que nous avons sur vous</li>
+                            <li><strong>Rectification :</strong> Corriger les informations inexactes</li>
+                            <li><strong>Suppression :</strong> Demander l'effacement de vos données</li>
+                            <li><strong>Portabilité :</strong> Récupérer vos données dans un format structuré</li>
+                            <li><strong>Opposition :</strong> Vous opposer au traitement de vos données</li>
+                            <li><strong>Limitation :</strong> Demander la limitation du traitement</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-clock me-2"></i>Conservation des données</h3>
+                        <p>Nous conservons vos données personnelles aussi longtemps que nécessaire pour :</p>
+                        <ul>
+                            <li>Fournir nos services (tant que votre compte est actif)</li>
+                            <li>Respecter nos obligations légales</li>
+                            <li>Résoudre les litiges et faire appliquer nos accords</li>
+                        </ul>
+                        <p>Les comptes inactifs depuis plus de 2 ans peuvent être supprimés après notification.</p>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-cookie me-2"></i>Cookies et technologies similaires</h3>
+                        <p>Nous utilisons des cookies et technologies similaires pour :</p>
+                        <ul>
+                            <li>Maintenir votre session de connexion</li>
+                            <li>Mémoriser vos préférences (thème, langue)</li>
+                            <li>Analyser l'utilisation de notre service</li>
+                            <li>Améliorer les performances de l'application</li>
+                        </ul>
+                        <p>Vous pouvez configurer votre navigateur pour refuser les cookies, mais certaines fonctionnalités pourraient être limitées.</p>
+                    </div>
+
+                    <div class="contact-box">
+                        <h4><i class="bi bi-envelope me-2"></i>Nous Contacter</h4>
+                        <p>Pour toute question concernant cette politique de confidentialité ou pour exercer vos droits, contactez-nous :</p>
+                        <div class="row mt-3">
+                            <!-- <div class="col-md-4">
+                                <strong>Email</strong><br>
+                                  karliegionacubahiro@gmail.com
+                            </div> -->
+                            <div class="col-md-4">
+                                <strong>Téléphone</strong><br>
+                                +33 1 23 45 67 89
+                            </div>
+                            <div class="col-md-4">
+                                <strong>Adresse</strong><br>
+                                123 Rue de l'Éducation<br>
+                                75001 Paris, France
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3><i class="bi bi-arrow-repeat me-2"></i>Modifications de cette politique</h3>
+                        <p>Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Les modifications importantes vous seront notifiées par :</p>
+                        <ul>
+                            <li>Email de notification</li>
+                            <li>Bannière d'information dans l'application</li>
+                            <li>Mise à jour de la date "Dernière modification" ci-dessous</li>
+                        </ul>
+                    </div>
+
+                    <div class="last-updated">
+                        <p class="mb-0"><strong>Dernière mise à jour :</strong> 28 Août 2025</p>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="/" class="btn-back">
+                            <i class="bi bi-arrow-left me-2"></i>Retour à l'Accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialiser le thème au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            }
+        });
+    </script>
+</body>
+</html>

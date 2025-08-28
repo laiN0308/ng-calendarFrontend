@@ -1,46 +1,458 @@
-<div class="container dashboard">
-  <nav class="navbar navbar-light bg-light mb-4 p-3 rounded" style="background-color: #ecf0f1;">
-    <h3 class="navbar-brand">Gestionnaire de Cours</h3>
-    <div class="d-flex align-items-center">
-      <span class="me-3">Connecté en tant que : {{ user() }}</span>
-      <button class="btn btn-accent" (click)="logout()">Déconnexion</button>
-    </div>
-  </nav>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Académique - Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+   
+</head>
+<body>
+    <!-- Dashboard -->
+    <div id="dashboard" class="page">
+        <div class="d-flex">
+            <!-- Sidebar -->
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-graduation-cap me-2"></i>Gestion Académique</h4>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showPage('dashboard')">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('cours')">
+                            <i class="fas fa-book"></i>Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('professeurs')">
+                            <i class="fas fa-chalkboard-teacher"></i>Professeurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('salles')">
+                            <i class="fas fa-door-open"></i>Salles
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('manage-cours')">
+                            <i class="fas fa-plus"></i>Gérer Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-bell"></i>Notice
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-envelope"></i>Message
+                        </a>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <button class="btn w-100" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                    </button>
+                </div>
+            </nav>
 
-  <h1>Bienvenue sur votre Tableau de Bord</h1>
-  <p class="lead">Vue d'ensemble de votre calendrier et de vos ressources.</p>
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="page-header">
+                    <h1 class="display-5">Tableau de Bord</h1>
+                    <p class="lead">Gérez vos cours, professeurs et salles facilement.</p>
+                </div>
 
-  <div class="row">
-    <div class="col-md-4">
-      <div class="card">
-        <h3 class="card-title">Cours Actifs</h3>
-        <p>12 cours en cours</p>
-        <a routerLink="/cours" class="btn btn-primary">Voir tous les cours</a>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card">
-        <h3 class="card-title">Professeurs</h3>
-        <p>8 professeurs disponibles</p>
-        <a routerLink="/professeurs" class="btn btn-accent">Gérer les professeurs</a>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card">
-        <h3 class="card-title">Salles</h3>
-        <p>5 salles occupées</p>
-        <a routerLink="/salles" class="btn btn-primary">Voir les salles</a>
-      </div>
-    </div>
-  </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="stats-card primary">
+                            <div class="card-icon primary">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Cours Actifs</h3>
+                            <p class="card-text">12 cours en cours</p>
+                            <a href="#" class="btn-modern" onclick="showPage('cours')">Voir tous les cours</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-card accent">
+                            <div class="card-icon accent">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3>Professeurs</h3>
+                            <p class="card-text">8 professeurs disponibles</p>
+                            <a href="#" class="btn-modern accent" onclick="showPage('professeurs')">Gérer les professeurs</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-card success">
+                            <div class="card-icon success">
+                                <i class="fas fa-door-open"></i>
+                            </div>
+                            <h3>Salles</h3>
+                            <p class="card-text">5 salles occupées</p>
+                            <a href="#" class="btn-modern" onclick="showPage('salles')">Voir les salles</a>
+                        </div>
+                    </div>
+                </div>
 
-  <div class="card mt-4">
-    <h3 class="card-title">Calendrier Rapide</h3>
-    <p>Affichage des événements de la semaine. Cliquez pour plus de détails.</p>
-    <div class="placeholder">Calendrier en cours de développement</div>
-  </div>
+                <div class="calendar-section">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">
+                        <i class="fas fa-calendar-alt me-2"></i>Calendrier Rapide
+                    </h3>
+                    <div class="calendar-placeholder">
+                        <i class="fas fa-calendar-week"></i>
+                        <p style="color: var(--primary-color); font-weight: 600; margin: 0;">
+                            Calendrier en cours de développement
+                        </p>
+                    </div>
+                </div>
 
-  <div class="mt-4">
-    <a routerLink="/manage-cours" class="btn btn-accent">Ajouter un nouveau cours</a>
-  </div>
-</div>
+                <div class="add-course-section">
+                    <a href="#" class="btn-add-course" onclick="showPage('manage-cours')">
+                        <i class="fas fa-plus me-2"></i>Ajouter un nouveau cours
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Liste des Cours -->
+    <div id="cours" class="page" style="display: none;">
+        <div class="d-flex">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-graduation-cap me-2"></i>Gestion Académique</h4>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('dashboard')">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showPage('cours')">
+                            <i class="fas fa-book"></i>Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('professeurs')">
+                            <i class="fas fa-chalkboard-teacher"></i>Professeurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('salles')">
+                            <i class="fas fa-door-open"></i>Salles
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('manage-cours')">
+                            <i class="fas fa-plus"></i>Gérer Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-bell"></i>Notice
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-envelope"></i>Message
+                        </a>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <button class="btn w-100" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                    </button>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2><i class="fas fa-book me-3"></i>Liste des Cours</h2>
+                        <button class="btn-modern" onclick="showPage('manage-cours')">
+                            <i class="fas fa-plus me-2"></i>Ajouter un cours
+                        </button>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th>Durée</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td>Mathématiques Avancées</td>
+                                <td>Cours de mathématiques pour niveau supérieur</td>
+                                <td><span class="badge bg-primary">120 min</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-action">
+                                        <i class="fas fa-edit me-1"></i>Modifier
+                                    </button>
+                                    <button class="btn btn-danger btn-action">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td>Physique Quantique</td>
+                                <td>Introduction à la mécanique quantique</td>
+                                <td><span class="badge bg-primary">90 min</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-action">
+                                        <i class="fas fa-edit me-1"></i>Modifier
+                                    </button>
+                                    <button class="btn btn-danger btn-action">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td>Programmation Web</td>
+                                <td>Développement d'applications web modernes</td>
+                                <td><span class="badge bg-primary">180 min</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-action">
+                                        <i class="fas fa-edit me-1"></i>Modifier
+                                    </button>
+                                    <button class="btn btn-danger btn-action">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Liste des Professeurs -->
+    <div id="professeurs" class="page" style="display: none;">
+        <div class="d-flex">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-graduation-cap me-2"></i>Gestion Académique</h4>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('dashboard')">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('cours')">
+                            <i class="fas fa-book"></i>Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showPage('professeurs')">
+                            <i class="fas fa-chalkboard-teacher"></i>Professeurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('salles')">
+                            <i class="fas fa-door-open"></i>Salles
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('manage-cours')">
+                            <i class="fas fa-plus"></i>Gérer Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-bell"></i>Notice
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-envelope"></i>Message
+                        </a>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <button class="btn w-100" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                    </button>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2><i class="fas fa-chalkboard-teacher me-3"></i>Liste des Professeurs</h2>
+                        <button class="btn-modern accent">
+                            <i class="fas fa-user-plus me-2"></i>Ajouter un professeur
+                        </button>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Disponibilités</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-3" style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                            JD
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">Dr. Jean Dupont</div>
+                                            <small class="text-muted">Mathématiques</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success me-1">Lundi 9h-12h</span>
+                                    <span class="badge bg-success me-1">Mercredi 14h-17h</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-action">
+                                        <i class="fas fa-edit me-1"></i>Modifier
+                                    </button>
+                                    <button class="btn btn-danger btn-action">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-3" style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                            MS
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">Prof. Marie Schmitt</div>
+                                            <small class="text-muted">Physique</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success me-1">Mardi 8h-11h</span>
+                                    <span class="badge bg-success me-1">Jeudi 13h-16h</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-action">
+                                        <i class="fas fa-edit me-1"></i>Modifier
+                                    </button>
+                                    <button class="btn btn-danger btn-action">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-3" style="width: 40px; height: 40px; border-radius: 50%; background: var(--success-gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                            AL
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">Dr. Ahmed Larbi</div>
+                                            <small class="text-muted">Informatique</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success me-1">Lundi 14h-18h</span>
+                                    <span class="badge bg-success me-1">Vendredi 9h-12h</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary btn-action">
+                                        <i class="fas fa-edit me-1"></i>Modifier
+                                    </button>
+                                    <button class="btn btn-danger btn-action">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Liste des Salles -->
+    <div id="salles" class="page" style="display: none;">
+        <div class="d-flex">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-graduation-cap me-2"></i>Gestion Académique</h4>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('dashboard')">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('cours')">
+                            <i class="fas fa-book"></i>Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('professeurs')">
+                            <i class="fas fa-chalkboard-teacher"></i>Professeurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showPage('salles')">
+                            <i class="fas fa-door-open"></i>Salles
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showPage('manage-cours')">
+                            <i class="fas fa-plus"></i>Gérer Cours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-bell"></i>Notice
+                        </a>
+                    </li>
+                    <li class="nav-item"> 
+                        <a href="#" class="nav-link disabled">
+                            <i class="fas fa-envelope"></i>Message
+                        </a>
+                    </li>   
+                </ul>
+                <div class="sidebar-footer">
+                    <button class="btn w-100" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                    </button>
+                </div>
+            </nav>
+          </div>
+            <!-- <main class="main-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2><i class="fas fa-door-open me-3"></i>Liste des Salles</h2>
+                        <button class="btn-modern accent">
+                            <i class="fas fa-plus me-2"></i>Ajouter une salle
+                        </button>
+                    </div> -->

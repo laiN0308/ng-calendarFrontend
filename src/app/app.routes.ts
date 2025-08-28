@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
+import { LandingpageComponent } from './components/auth/landingpage/landingpage.component';
 import { LoginComponent } from './components/login/login.component';
+import { SignupComponent } from './components/auth/signup/signup.component';
 import { ProgrammerSeancesComponent } from './components/programmer-seances/programmer-seances.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { CalendrierViewComponent } from './components/calendar-view/calendar-view.component';
@@ -14,9 +16,13 @@ import { ManageProfesseurComponent } from './components/manage-professeur/manage
 import { ManageSalleComponent } from './components/manage-salle/manage-salle.component';
 import { ProfesseursListComponent } from './components/professeurs-list/professeurs-list.component';
 import { SallesListComponent } from './components/salles-list/salles-list.component';
+import { TermsComponent } from './components/layout/terms/terms.component';
+import { PrivacyPolicyComponent } from './components/layout/privacy-policy/privacy-policy.component';
 
 export const routes: Routes = [
+  { path: '', component: LandingpageComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'signup', component: SignupComponent },
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
   { path: 'programmer-seances', component: ProgrammerSeancesComponent, canActivate: [authGuard] },
   { path: 'calendrier', component: CalendrierViewComponent, canActivate: [authGuard] },
@@ -35,5 +41,7 @@ export const routes: Routes = [
 { path: 'cours-prerequis', component: CoursPrerequisListComponent },
 { path: 'manage-cours-prerequis', component: ManageCoursPrerequisComponent },
 { path: 'manage-cours-prerequis/:id', component: ManageCoursPrerequisComponent },
-  { path: '', redirectTo: '/login', pathMatch: 'full' }
+{ path: 'terms', component: TermsComponent },
+{ path: 'privacy-policy', component: PrivacyPolicyComponent },
+  // { path: '', redirectTo: '/login', pathMatch: 'full' }
 ];

@@ -1,0 +1,215 @@
+@use './app-theme.scss' as *;
+
+
+.app-container {
+  @media screen and (min-width: 1700px) {
+    margin: 0 auto;
+    max-width: 1700px;
+  }
+}
+.layout-height {
+  height: 100dvh;
+}
+.h-without-header {
+  height: calc(100dvh - 60px);
+}
+.statement-dialog {
+  min-width: 70%;
+}
+.w-max-content {
+  width: max-content;
+}
+
+// global inchanges color
+$globalColors: (
+  'success': #058519,
+  'info': #2070b8,
+  'danger': #a11717,
+  'warning': #a3a300,
+);
+
+// global font-sizes
+$fontSizes: (
+  'xx-large': 35px,
+  'x-large': 28px,
+  'large': 24px,
+  'l-medium': 20px,
+  'medium': 18px,
+  'normal': 16px,
+  'l-small': 15px,
+  'small': 14px,
+  'x-small': 12px,
+);
+.fontSizes-xx-large {
+    font-size: 4,
+};
+
+// NOTE :: global color
+$globalTextColors: (
+  'all-white': #ffffff,
+  'all-dark': #414141,
+);
+
+// NOTE :: global border color
+:root {
+  --bs-border-color: #c4c4c4;
+}
+
+// NOTE :: BOOTSTRAP SPINNER SPEED
+.spinner-border {
+  --bs-spinner-animation-speed: 0.4s;
+}
+
+// NOTE :: reset link
+a {
+  text-decoration: none !important;
+}
+
+// NOTE :: global empty state color
+.empty-state {
+  color: #c4c4c4;
+}
+// NOTE :: global border radius
+.xx-lg-radius {
+  border-radius: 20px;
+}
+.x-lg-radius {
+  border-radius: 15px;
+}
+.lg-radius {
+  border-radius: 10px;
+}
+.sm-radius {
+  border-radius: 5px;
+}
+.x-sm-radius {
+  border-radius: 3px;
+}
+
+//global image class
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+//global cursor class
+.clickable {
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.not-clickable {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+// font family global class
+.font-calibri {
+  font-family: calibri !important;
+}
+.font-montserrat {
+  font-family: montserrat !important;
+}
+.font-impact { 
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif !important;
+}
+//global badge classes 
+.badge-design {
+  min-height: 31px;
+  max-width: 120px;
+  &.bg-success,
+  &.success {
+    background-color: #cefdd5 !important;
+    color: #058519 !important;
+  }
+  &.bg-info,
+  &.info {
+    background-color: #aacef5 !important;
+    color: #235ea2 !important;
+  }
+  &.bg-warning,
+  &.warning {
+    background-color: #fbfbad !important;
+    color: #a3a300 !important;
+  }
+  &.bg-danger,
+  &.danger,
+  &.bg-failed {
+    background-color: #ffcccc !important;
+    color: #a11717 !important;
+  }
+  &.bg-secondary,
+  .secondary {
+    @extend .bg-secondary;
+    color: #ffff !important;
+  }
+}
+
+@keyframes show {
+  from {
+    scale: 1.1;
+    opacity: 0.5;
+    transform: translateY(-50%);
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.myModal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+
+  .modal-overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(17, 17, 17, 0.5);
+    z-index: 20;
+    position: relative;
+  }
+
+  // NOTE :: REMOVE MODAL CONTECT AFTER CHECK COMPATIBILITY
+  .modal-content,
+  .modal-body {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 40;
+    width: auto;
+  }
+}
+
+// NOTE :: SCROLL BAR CUTOM
+
+* {
+  // scrollbar-width: thin;
+  // scrollbar-color: transparent transparent;
+
+  // &:hover {
+  //   scrollbar-color: var(--bs-border-color) transparent;
+  // }
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 10px;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: var(--bs-border-color);
+  }
+}
+

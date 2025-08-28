@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use - Calendrier Académique</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-calendar-event me-2"></i>
+                Calendrier Académique
+            </a>
+            <button class="btn btn-theme-toggle" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span>
+                <span id="theme-text">Dark</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container mt-100 mb-50">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="terms-container">
+                    <div class="terms-header">
+                        <h1><i class="bi bi-shield-check me-2"></i>Conditions d'Utilisation</h1>
+                        <p class="lead">Veuillez lire attentivement ces conditions avant d'utiliser notre service</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4><i class="bi bi-info-circle me-2"></i>Information Importante</h4>
+                        <p class="mb-0">En utilisant Calendrier Académique, vous acceptez ces conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser notre service.</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-1-circle me-2"></i>Acceptation des Conditions</h3>
+                        <p>En accédant et en utilisant Calendrier Académique, vous acceptez d'être lié par ces conditions d'utilisation et toutes les lois et réglementations applicables.</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-2-circle me-2"></i>Description du Service</h3>
+                        <p>Calendrier Académique est une application web qui permet aux utilisateurs de :</p>
+                        <ul>
+                            <li>Gérer leur emploi du temps académique</li>
+                            <li>Organiser leurs cours, examens et événements</li>
+                            <li>Recevoir des rappels et notifications</li>
+                            <li>Synchroniser leurs données sur différents appareils</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-3-circle me-2"></i>Comptes Utilisateur</h3>
+                        <p>Pour utiliser certaines fonctionnalités, vous devez créer un compte. Vous êtes responsable de :</p>
+                        <ul>
+                            <li>Maintenir la confidentialité de votre mot de passe</li>
+                            <li>Toutes les activités qui se produisent sous votre compte</li>
+                            <li>Notifier immédiatement tout accès non autorisé</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-4-circle me-2"></i>Utilisation Acceptable</h3>
+                        <p>Vous acceptez de ne pas utiliser le service pour :</p>
+                        <ul>
+                            <li>Violer les lois ou réglementations applicables</li>
+                            <li>Transmettre du contenu offensant ou illégal</li>
+                            <li>Interférer avec le fonctionnement du service</li>
+                            <li>Tenter d'accéder à des comptes d'autres utilisateurs</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-5-circle me-2"></i>Propriété Intellectuelle</h3>
+                        <p>Le contenu, les fonctionnalités et la fonctionnalité du service sont et resteront la propriété exclusive de Calendrier Académique et de ses concédants de licence.</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-6-circle me-2"></i>Résiliation</h3>
+                        <p>Nous pouvons résilier ou suspendre votre compte immédiatement, sans préavis ni responsabilité, pour quelque raison que ce soit, y compris sans limitation si vous violez les conditions.</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-7-circle me-2"></i>Limitation de Responsabilité</h3>
+                        <p>En aucun cas, Calendrier Académique ne sera responsable de tout dommage indirect, accidentel, spécial, consécutif ou punitif résultant de votre utilisation du service.</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3><i class="bi bi-8-circle me-2"></i>Modifications</h3>
+                        <p>Nous nous réservons le droit, à notre seule discrétion, de modifier ou de remplacer ces conditions à tout moment. Si une révision est matérielle, nous fournirons un préavis d'au moins 30 jours avant l'entrée en vigueur des nouvelles conditions.</p>
+                    </div>
+
+                    <div class="last-updated">
+                        <p class="mb-0"><strong>Dernière mise à jour :</strong> 28 Août 2025</p>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="/" class="btn-back">
+                            <i class="bi bi-arrow-left me-2"></i>Retour à l'Accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialiser le thème au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+// ================================
+// UTILITIES SCSS
+// Classes utilitaires personnalisées
+// ================================
+
+// ================================
+// SPACING UTILITIES
+// ================================
+$spacers: (
+  0: 0,
+  1: 0.25rem,   // 4px
+  2: 0.5rem,    // 8px
+  3: 0.75rem,   // 12px
+  4: 1rem,      // 16px
+  5: 1.25rem,   // 20px
+  6: 1.5rem,    // 24px
+  7: 1.75rem,   // 28px
+  8: 2rem,      // 32px
+  9: 2.25rem,   // 36px
+  10: 2.5rem,   // 40px
+  12: 3rem,     // 48px
+  16: 4rem,     // 64px
+  20: 5rem,     // 80px
+  24: 6rem,     // 96px
+  32: 8rem,     // 128px
+);
+
+// Generate margin and padding utilities
+@each $prop, $abbrev in (margin: m, padding: p) {
+  @each $size, $length in $spacers {
+    .#{$abbrev}-#{$size} { #{$prop}: $length !important; }
+    .#{$abbrev}t-#{$size} { #{$prop}-top: $length !important; }
+    .#{$abbrev}r-#{$size} { #{$prop}-right: $length !important; }
+    .#{$abbrev}b-#{$size} { #{$prop}-bottom: $length !important; }
+    .#{$abbrev}l-#{$size} { #{$prop}-left: $length !important; }
+    .#{$abbrev}x-#{$size} {
+      #{$prop}-left: $length !important;
+      #{$prop}-right: $length !important;
+    }
+    .#{$abbrev}y-#{$size} {
+      #{$prop}-top: $length !important;
+      #{$prop}-bottom: $length !important;
+    }
+  }
+}
+
+// ================================
+// BORDER RADIUS UTILITIES
+// ================================
+.rounded-none { border-radius: 0 !important; }
+.rounded-sm { border-radius: 0.25rem !important; }
+.rounded { border-radius: 0.375rem !important; }
+.rounded-md { border-radius: 0.5rem !important; }
+.rounded-lg { border-radius: 0.75rem !important; }
+.rounded-xl { border-radius: 1rem !important; }
+.rounded-2xl { border-radius: 1.5rem !important; }
+.rounded-3xl { border-radius: 2rem !important; }
+.rounded-full { border-radius: 50% !important; }
+
+.rounded-t-none { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+.rounded-r-none { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.rounded-b-none { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.rounded-l-none { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+
+// ================================
+// SHADOW UTILITIES
+// ================================
+.shadow-none { box-shadow: none !important; }
+.shadow-sm { box-shadow: $shadow-sm !important; }
+.shadow { box-shadow: $shadow-md !important; }
+.shadow-md { box-shadow: $shadow-md !important; }
+.shadow-lg { box-shadow: $shadow-lg !important; }
+.shadow-xl { box-shadow: $shadow-xl !important; }
+.shadow-2xl { box-shadow: $shadow-2xl !important; }
+
+// ================================
+// GLASS MORPHISM UTILITIES
+// ================================
+.glass {
+  background: rgba(255, 255, 255, 0.1) !important;
+//   backdrop-filter: blur(10px) !important;
+//   -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.2) !important;
+//   backdrop-filter: blur(10px) !important;
+//   -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+// ================================
+// GRADIENT UTILITIES
+// ================================
+.bg-gradient-primary {
+  background: $gradient-primary !important;
+}
+
+.bg-gradient-secondary {
+  background: $gradient-secondary !important;
+}
+
+.bg-gradient-success {
+  background: $gradient-success !important;
+}
+
+.bg-gradient-danger {
+  background: $gradient-danger !important;
+}
+
+
+// ================================
+// HOVER EFFECTS
+// ================================
+.hover-lift {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.hover-scale {
+  transition: transform 0.2s ease;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+  &:hover {
+    box-shadow: 0 0 20px rgba($light-primary, 0.4);
+  }
+}
+
+// ================================
+// LOADING UTILITIES
+// ================================
+.loading-spinner {
+  border: 2px solid rgba($light-primary, 0.3);
+  border-radius: 50%;
+  border-top: 2px solid $light-primary;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+.loading-dots {
+  display: inline-block;
+  position: relative;
+  width: 64px;
+  height: 64px;
+  
+  div {
+    position: absolute;
+    top: 27px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: $light-primary;
+    animation-timing-function: cubic-bezier(0, 1, 1, 0);
+    
+    &:nth-child(1) {
+      left: 6px;
+      animation: loading1 0.6s infinite;
+    }
+    &:nth-child(2) {
+      left: 6px;
+      animation: loading2 0.6s infinite;
+    }
+    &:nth-child(3) {
+      left: 26px;
+      animation: loading2 0.6s infinite;
+    }
+    &:nth-child(4) {
+      left: 45px;
+      animation: loading3 0.6s infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes loading1 {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@keyframes loading3 {
+  0% { transform: scale(1); }
+  100% { transform: scale(0); }
+}
+
+@keyframes loading2 {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(19px, 0); }
+}
+
+// ================================
+// FLEX UTILITIES CUSTOM
+// ================================
+.flex-center {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.flex-between {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.flex-around {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+}
+
+.flex-evenly {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-evenly !important;
+}
+
+// ================================
+// POSITION UTILITIES CUSTOM
+// ================================
+.position-center {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+// ================================
+// OVERFLOW UTILITIES
+// ================================
+.overflow-hidden { overflow: hidden !important; }
+.overflow-x-hidden { overflow-x: hidden !important; }
+.overflow-y-hidden { overflow-y: hidden !important; }
+.overflow-scroll { overflow: scroll !important; }
+.overflow-x-scroll { overflow-x: scroll !important; }
+.overflow-y-scroll { overflow-y: scroll !important; }
+
+// ================================
+// SCROLLBAR UTILITIES
+// ================================
+.scrollbar-thin {
+//   scrollbar-width: thin;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba($light-border, 0.3);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba($light-primary, 0.6);
+    border-radius: 3px;
+    
+    &:hover {
+      background: rgba($light-primary, 0.8);
+    }
+  }
+}
+
+// ================================
+// TEXT UTILITIES CUSTOM
+// ================================
+.text-gradient {
+  background: $gradient-primary;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+// ================================
+// ACADEMIC COLORS
+// ================================
+.bg-course { background-color: $light-course !important; }
+.bg-course-light { background-color: $light-course-bg !important; }
+.text-course { color: $light-course !important; }
+
+.bg-exam { background-color: $light-exam !important; }
+.bg-exam-light { background-color: $light-exam-bg !important; }
+.text-exam { color: $light-exam !important; }
+
+.bg-event { background-color: $light-event !important; }
+.bg-event-light { background-color: $light-event-bg !important; }
+.text-event { color: $light-event !important; }
+
+.bg-assignment { background-color: $light-assignment !important; }
+.bg-assignment-light { background-color: $light-assignment-bg !important; }
+.text-assignment { color: $light-assignment !important; }
+
+.bg-holiday { background-color: $light-holiday !important; }
+.bg-holiday-light { background-color: $light-holiday-bg !important; }
+.text-holiday { color: $light-holiday !important; }
+
+// ================================
+// RESPONSIVE UTILITIES
+// ================================
+@media (max-width: 575.98px) {
+  .d-sm-none-important { display: none !important; }
+  .flex-sm-column { flex-direction: column !important; }
+}
+
+@media (max-width: 767.98px) {
+  .d-md-none-important { display: none !important; }
+  .flex-md-column { flex-direction: column !important; }
+}
+
+@media (max-width: 991.98px) {
+  .d-lg-none-important { display: none !important; }
+  .flex-lg-column { flex-direction: column !important; }
+}
